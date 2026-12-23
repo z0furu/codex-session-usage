@@ -233,6 +233,14 @@ impl ChatWidget {
             let mode = crate::bottom_pane::RestrictedInputMode::DraftHandoff;
             return self.handle_restricted_key(key_event, mode);
         }
+        if key_event.kind == KeyEventKind::Press
+            && key_event.modifiers.is_empty()
+            && key_event.code == KeyCode::F(6)
+            && self.no_modal_or_popup_active()
+        {
+            self.show_session_usage();
+            return KeyEventAction::None;
+        }
         if self.handle_quick_dial_menu(key_event) {
             return KeyEventAction::None;
         }

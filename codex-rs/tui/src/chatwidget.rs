@@ -406,6 +406,7 @@ use self::status_state::TerminalTitleStatusKind;
 mod status_controls;
 mod status_surface_commands;
 mod status_surfaces;
+mod session_usage;
 mod status_view;
 mod statusline_reader;
 pub(crate) use statusline_reader::StatuslineReadEvent;
@@ -629,6 +630,7 @@ pub(crate) struct ChatWidget {
     pub(crate) windows_sandbox_host: crate::app::WindowsSandboxHost,
     #[cfg(any(target_os = "windows", test))]
     pub(crate) windows_sandbox_elevated_setup_complete: bool,
+    usage_summary_view: std::sync::Weak<std::sync::Mutex<Vec<ratatui::text::Line<'static>>>>,
     token_info: Option<TokenUsageInfo>,
     token_usage_pending: bool,
     // ChatGPT limits are shared across chats. Gateway spend belongs to this widget's thread.

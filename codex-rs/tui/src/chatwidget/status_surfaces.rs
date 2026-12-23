@@ -209,7 +209,13 @@ impl ChatWidget {
     }
 
     fn refresh_status_line_from_selections(&mut self, selections: &StatusSurfaceSelections) {
+        self.refresh_usage_summary();
         if self.refresh_provider_footer() {
+            return;
+        }
+        if self.local_settings.tui.status_line.is_none() {
+            self.bottom_pane.set_status_line_enabled(true);
+            self.set_status_line(Some(self.session_usage_footer().into()));
             return;
         }
         let enabled = !selections.status_line_items.is_empty();
@@ -1093,7 +1099,7 @@ impl ChatWidget {
         }
     }
 
-    fn status_model_display_name(&self) -> String {
+    pub(super) fn status_model_display_name(&self) -> String {
         let (model, _) = self.selected_model_and_effort();
         self.model_display_name_for(&model).to_owned()
     }

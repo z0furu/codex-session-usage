@@ -392,7 +392,9 @@ impl ChatWidget {
     }
 
     fn selected_thread_usage(&self) -> SelectedThreadUsage {
-        if self.provider_needs_snapshot() {
+        if self.provider_needs_snapshot()
+            || (self.local_settings.tui.status_line.is_none() && !self.read_only_history)
+        {
             return SelectedThreadUsage {
                 credits: !self.has_native_usd_thread_usage(),
                 estimated_cost: true,
